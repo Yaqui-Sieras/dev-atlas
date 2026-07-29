@@ -18,7 +18,7 @@ export default defineConfig({
   // Nombre del repositorio (solo si NO es un repositorio de tipo usuario/organización principal)
   // Si se está compilando en GitHub Actions usa la subcarpeta,
   // si es en Vercel, Netlify o en local (npm run dev), usa la raíz '/'
-  base: isGitHubActions ? "/Dev-Atlas/" : "/",
+  base: isGitHubActions ? "/dev-atlas/" : "/",
   trailingSlash: "always",
 
   integrations: [sitemap(), mdx()],
