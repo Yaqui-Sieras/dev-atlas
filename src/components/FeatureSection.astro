@@ -1,0 +1,56 @@
+---
+
+---
+
+<section class="features">
+  <div class="feature-card">
+    <div class="icon">⚡</div>
+    <h3>Rápido y Ligero</h3>
+    <p>Construido sobre Astro para una navegación instantánea y sin sobrecarga de JavaScript.</p>
+  </div>
+  <div class="feature-card">
+    <div class="icon">🎯</div>
+    <h3>Al Grano</h3>
+    <p>Explicaciones directas con ejemplos de código prácticos listos para consultar y aplicar.</p>
+  </div>
+  <div class="feature-card">
+    <div class="icon">🗂️</div>
+    <h3>Organizado</h3>
+    <p>Lecciones clasificadas por tecnología, temas y niveles de dificultad.</p>
+  </div>
+</section>
+
+<style>
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 2rem;
+  }
+
+  .feature-card {
+    background-color: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    padding: 1.5rem;
+    border-radius: 8px;
+  }
+
+  .feature-card .icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .feature-card h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+  }
+
+  .feature-card p {
+    margin: 0;
+    color: #888;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+</style>
