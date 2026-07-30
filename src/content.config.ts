@@ -8,6 +8,7 @@ const docsCollection = defineCollection({
     title: z.string(),
     description: z.string(),
     order: z.number().default(0),
+    draft: z.boolean().default(false),
   }),
 });
 
