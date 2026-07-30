@@ -1,0 +1,29 @@
+---
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+
+---
+
+<section class="coming-soon-card">
+  <div class="icon">🚀</div>
+  <h3>Módulo {lang.toUpperCase()} en construcción</h3>
+  <p>Estamos redactando y estructurando las primeras lecciones de este manual. ¡Vuelve pronto!</p>
+</section>
+
+<style>
+  .coming-soon-card {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    border: 1px dashed var(--color-border, #333);
+    border-radius: 8px;
+    margin-top: 2rem;
+  }
+  .icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+</style>
