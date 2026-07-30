@@ -1,19 +1,32 @@
 ---
-
+// src/components/NavBarPage.astro
+import {buildUrl} from '@constants/routes'
 ---
 
-<nav class="nav_bar_page">
-  <a href="/">Home</a>
-  <a href="/lenguajes/">Lenguajes</a>
-  <a href="/contacto/">Contacto</a>
+<nav class="navbar_page">
+  <a class="navbar_page__link" href={buildUrl('/')}>Inicio</a>
+  <a class="navbar_page__link" href={buildUrl('lenguajes/')}>Lenguajes</a>
+  <a class="navbar_page__link" href={buildUrl('acerca/')}>Acerca de</a>
+  <a class="navbar_page__link" href={buildUrl('contacto/')}>Contacto</a>
 </nav>
 
 <style>
-  .nav_bar_page{
+  .navbar_page {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
+    gap: 1.25rem;
+  }
+
+  .navbar_page__link {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+    &:hover {
+      color: #00d26a; /* Tu color de acento */
+    }
   }
 </style>
