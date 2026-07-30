@@ -1,0 +1,101 @@
+---
+
+import MainLayout from '@/layouts/MainLayout.astro';
+
+---
+
+<MainLayout titlePage="Dev-Atlas | Acerca de">
+  <section class="about-container">
+    <span class="badge">Sobre el Proyecto</span>
+    <h1>¿Qué es Dev-Atlas?</h1>
+    
+    <p class="lead">
+      Dev-Atlas es un repositorio de consulta rápida y manual técnico personal diseñado para centralizar patrones de código, sintaxis esencial y conceptos clave del desarrollo web.
+    </p>
+
+    <div class="content-block">
+      <h2>🎯 El Objetivo</h2>
+      <p>
+        En el desarrollo web moderno, intentar memorizar cada propiedad de CSS, etiqueta semántica o API de un framework es ineficiente. Dev-Atlas nace con la idea de **enfocar en la lógica y consultar la sintaxis**, ofreciendo explicaciones al grano y ejemplos listos para aplicar.
+      </p>
+    </div>
+
+    <div class="content-block">
+      <h2>🛠️ Stack Tecnológico</h2>
+      <ul class="tech-stack">
+        <li><strong>Astro:</strong> Generación de sitio estático (SSG) ultrarrápido y sin JavaScript innecesario.</li>
+        <li><strong>TypeScript & Zod:</strong> Tipado estricto y validación del esquema de los documentos.</li>
+        <li><strong>Content Collections:</strong> Gestión modular de contenidos en Markdown.</li>
+      </ul>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .about-container {
+    max-width: 750px;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .badge {
+    background-color: #252525;
+    border: 1px solid #333;
+    color: #00d26a;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin: 1rem 0;
+  }
+
+  .lead {
+    font-size: 1.2rem;
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  .content-block {
+    background-color: #202020;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .content-block h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+    color: #00d26a;
+  }
+
+  .content-block p {
+    color: #aaa;
+    line-height: 1.5;
+    margin-bottom: 0;
+  }
+
+  .tech-stack {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tech-stack li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #2a2a2a;
+    color: #aaa;
+  }
+
+  .tech-stack li:last-child {
+    border-bottom: none;
+  }
+
+  .tech-stack strong {
+    color: #fff;
+  }
+</style>
