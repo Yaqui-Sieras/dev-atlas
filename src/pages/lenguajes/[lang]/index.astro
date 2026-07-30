@@ -1,0 +1,57 @@
+---
+
+import MainLayout from '@/layouts/MainLayout.astro'
+import ComingSoon from '@/components/ComingSoon.astro';
+
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const allDocs = await getCollection('docs');
+  
+  const languages = [...new Set(
+    allDocs
+      .filter(doc => doc.id.includes('/'))
+      .map(doc => doc.id.split('/')[0])
+  )];
+
+  return languages.map((lang) => ({
+    params: { lang },
+  }));
+}
+
+const { lang } = Astro.params;
+
+const docs = await getCollection('docs', ({ id, data }) => {
+  const belongsToThisLang = id.startsWith(`${lang}/`);
+  const isPublished = import.meta.env.PROD ? !data.draft : true;
+  return belongsToThisLang && isPublished;
+});
+
+// Ordenar lecciones por el campo 'order'
+docs.sort((a, b) => a.data.order - b.data.order);
+
+const isModuleInDraft = docs.length === 0;
+
+const title_page: string = `Dev-Atlas | ${lang?.toUpperCase()}`
+
+---
+
+<MainLayout titlePage={title_page}>
+	<h2>Guía de {lang?.toUpperCase()}</h2>
+
+  {isModuleInDraft ? (
+    <ComingSoon lang={lang} />
+  ) : (
+    <ul>
+      {docs.map((doc) => (
+        <li>
+          <a href={`/lenguajes/${doc.id}/`}>
+            <strong>{doc.data.title}</strong>
+            <p>{doc.data.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</MainLayout>
+

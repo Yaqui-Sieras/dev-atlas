@@ -1,0 +1,103 @@
+---
+// src/pages/lenguajes/index.astro
+import MainLayout from '@/layouts/MainLayout.astro';
+import { getCollection } from 'astro:content';
+
+// Obtener lecciones públicas
+const allDocs = await getCollection('docs', ({ data }) => {
+  return import.meta.env.PROD ? !data.draft : true;
+});
+
+// Extraer carpetas de lenguajes únicas
+const languages = [...new Set(
+  allDocs
+    .filter(doc => doc.id.includes('/'))
+    .map(doc => doc.id.split('/')[0])
+)];
+
+// Contar lecciones por lenguaje
+const languagesInfo = languages.map(lang => {
+  const count = allDocs.filter(doc => doc.id.startsWith(`${lang}/`)).length;
+  return {
+    name: lang,
+    lessonCount: count
+  };
+});
+---
+
+<MainLayout titlePage="Dev-Atlas | Explora los Lenguajes">
+  <section class="catalog-header">
+    <h1>📚 Catálogo de Lenguajes</h1>
+    <p>Selecciona una tecnología para explorar sus notas, síntaxis y guías rápidas.</p>
+  </section>
+
+  <!-- En el futuro, aquí irá el componente de búsqueda y filtros -->
+
+  <section class="grid-languages">
+    {languagesInfo.map(({ name, lessonCount }) => (
+      <a href={`/${name}/`} class="lang-card">
+        <h3>{name.toUpperCase()}</h3>
+        <p>{lessonCount} {lessonCount === 1 ? 'lección' : 'lecciones'}</p>
+        <span class="card-arrow">&rarr;</span>
+      </a>
+    ))}
+  </section>
+</MainLayout>
+
+<style>
+  .catalog-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .catalog-header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .catalog-header p {
+    color: #aaa;
+  }
+
+  .grid-languages {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 900px;
+  }
+
+  .lang-card {
+    background-color: #202020;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 1.25rem;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .lang-card:hover {
+    transform: translateY(-3px);
+    border-color: #00d26a;
+  }
+
+  .lang-card h3 {
+    margin: 0 0 0.25rem 0;
+    color: #fff;
+    font-size: 1.1rem;
+  }
+
+  .lang-card p {
+    margin: 0;
+    color: #888;
+    font-size: 0.85rem;
+  }
+
+  .card-arrow {
+    color: #00d26a;
+    font-size: 1.2rem;
+    font-weight: bold;
+  }
+</style>
