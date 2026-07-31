@@ -1,5 +1,6 @@
 ---
-
+// src/components/HeroSection.astro
+import { buildUrl } from "@/constants/routes";
 ---
 
 <section class="hero">
@@ -9,7 +10,7 @@
     Tu repositorio personal de referencias rápidas, patrones de código y guías esenciales de desarrollo.
   </p>
   <div class="hero-actions">
-    <a href="/lenguajes/" class="btn btn-primary">Explorar Lenguajes</a>
+    <a href="{buildUrl('lenguajes/')}" class="btn btn-primary">Explorar Lenguajes</a>
     <a href="https://github.com/yaqui-sieras" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
   </div>
 </section>

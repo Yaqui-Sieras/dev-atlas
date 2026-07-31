@@ -2,6 +2,7 @@
 // src/pages/lenguajes/index.astro
 import MainLayout from '@/layouts/MainLayout.astro';
 import { getCollection } from 'astro:content';
+import { getLanguageUrl } from '@/constants/routes';
 
 // Obtener lecciones públicas
 const allDocs = await getCollection('docs', ({ data }) => {
@@ -23,6 +24,7 @@ const languagesInfo = languages.map(lang => {
     lessonCount: count
   };
 });
+
 ---
 
 <MainLayout titlePage="Dev-Atlas | Explora los Lenguajes">
@@ -35,7 +37,7 @@ const languagesInfo = languages.map(lang => {
 
   <section class="grid-languages">
     {languagesInfo.map(({ name, lessonCount }) => (
-      <a href={`/${name}/`} class="lang-card">
+      <a href={getLanguageUrl(name)} class="lang-card">
         <h3>{name.toUpperCase()}</h3>
         <p>{lessonCount} {lessonCount === 1 ? 'lección' : 'lecciones'}</p>
         <span class="card-arrow">&rarr;</span>
