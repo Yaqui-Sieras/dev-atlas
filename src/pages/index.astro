@@ -1,6 +1,8 @@
 ---
 
 import MainLayout from "@layouts/MainLayout.astro";
+import HeroSection from "@/components/HeroSection.astro";
+import FeatureSection from "@/components/FeatureSection.astro"
 
 const title_page: string = 'Dev-Atlas | Home'
 
@@ -8,6 +10,8 @@ const title_page: string = 'Dev-Atlas | Home'
 
 
 <MainLayout titlePage={title_page}>
-	<h2>Dev-Atlas | Home</h2>
+	<HeroSection/>
+
+  <FeatureSection />
 </MainLayout>
 
