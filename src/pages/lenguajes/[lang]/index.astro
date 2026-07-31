@@ -1,5 +1,5 @@
 ---
-
+import { getLanguageUrl } from '@/constants/routes';
 import MainLayout from '@/layouts/MainLayout.astro'
 import ComingSoon from '@/components/ComingSoon.astro';
 
@@ -43,14 +43,19 @@ const title_page: string = `Dev-Atlas | ${lang?.toUpperCase()}`
     <ComingSoon lang={lang} />
   ) : (
     <ul>
-      {docs.map((doc) => (
-        <li>
-          <a href={`/lenguajes/${doc.id}/`}>
-            <strong>{doc.data.title}</strong>
-            <p>{doc.data.description}</p>
-          </a>
-        </li>
-      ))}
+      {docs.map((doc) => {
+        const [lang, ...slugParts] = doc.id.split('/');
+        const slug = slugParts.join('/');
+
+        return (
+          <li>
+            <a href={getLanguageUrl(lang, slug)}>
+              <strong>{doc.data.title}</strong>
+              <p>{doc.data.description}</p>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   )}
 </MainLayout>
