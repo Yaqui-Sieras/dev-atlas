@@ -1,7 +1,7 @@
 ---
 import {buildUrl} from '@constants/routes'
-import HeaderPage from "@components/HeaderPage.astro";
-import FooterPage from "@components/FooterPage.astro";
+import HeaderPage from "@components/shared/HeaderPage.astro";
+import FooterPage from "@components/shared/FooterPage.astro";
 
 interface Props{
   titlePage : string
@@ -18,7 +18,7 @@ const {titlePage} = Astro.props
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{titlePage}</title>
-		<link rel="stylesheet" href="https://yaqui-sieras.github.io/miResetCSS/styles/sentei.css" />
+		<link rel="stylesheet" href="https://yaqui-sieras.github.io/sentei-css/styles/sentei.css" />
 	</head>
 	<body>
 		<div class="page">
